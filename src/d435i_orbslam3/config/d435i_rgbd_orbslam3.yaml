@@ -1,0 +1,55 @@
+%YAML:1.0
+
+# D435i RGB-D 模式默认配置。
+# 注意：下面内参只是 640x480 常见值的占位，正式运行前建议用 scripts/write_d435i_orbslam3_settings.py
+# 从 /camera/camera/color/camera_info 自动生成本机相机的精确配置。
+
+File.version: "1.0"
+
+Camera.type: "PinHole"
+
+# 彩色相机内参，必须和 RealSense 发布的 color/camera_info 一致。
+Camera.fx: 615.0
+Camera.fy: 615.0
+Camera.cx: 320.0
+Camera.cy: 240.0
+
+# RealSense 已经发布去畸变后的对齐深度图，通常可把畸变参数设为 0。
+Camera.k1: 0.0
+Camera.k2: 0.0
+Camera.p1: 0.0
+Camera.p2: 0.0
+Camera.k3: 0.0
+
+Camera.width: 640
+Camera.height: 480
+Camera.fps: 30.0
+
+# RealSense ROS2 depth image 默认是 16UC1，单位近似为毫米；ORB-SLAM3 内部会除以该系数转为米。
+RGBD.DepthMapFactor: 1000.0
+
+# D435i color/image_raw 常见编码是 rgb8，所以这里设置为 1。
+Camera.RGB: 1
+
+# 特征点参数。光照较差或纹理少时可以适当增大 nFeatures。
+ORBextractor.nFeatures: 1000
+ORBextractor.scaleFactor: 1.2
+ORBextractor.nLevels: 8
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+
+# RGB-D 模式下 close/far 的尺度阈值，D435i 室内建图通常用 3-5 米更稳。
+ThDepth: 4.0
+DepthMapFactor: 1000.0
+
+# Viewer 参数仅在 use_viewer:=true 时生效；虚拟机里不建议默认打开 Pangolin 窗口。
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1.0
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2.0
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3.0
+Viewer.ViewpointX: 0.0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -1.8
+Viewer.ViewpointF: 500.0

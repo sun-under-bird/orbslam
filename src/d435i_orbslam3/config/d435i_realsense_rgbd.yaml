@@ -1,0 +1,27 @@
+# RealSense D435i RGB-D 启动参数。
+# launch 文件会把这些参数传给 realsense2_camera 的 rs_launch.py。
+
+camera_namespace: camera
+camera_name: camera
+
+enable_color: true
+enable_depth: true
+enable_infra1: false
+enable_infra2: false
+enable_gyro: false
+enable_accel: false
+
+# RGB-D 模式需要深度图对齐到彩色相机视角。
+align_depth.enable: true
+enable_sync: true
+pointcloud.enable: false
+
+rgb_camera.color_profile: "640,480,30"
+depth_module.depth_profile: "640,480,30"
+rgb_camera.color_format: RGB8
+depth_module.depth_format: Z16
+
+# 降低 D435i 深度噪声的基础后处理；如果 CPU 紧张可以关闭。
+spatial_filter.enable: true
+temporal_filter.enable: true
+hole_filling_filter.enable: true

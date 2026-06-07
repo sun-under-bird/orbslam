@@ -1,0 +1,24 @@
+d435i_orbslam3_rgbd:
+  ros__parameters:
+    # 这些路径也可以在 launch 命令中覆盖。
+    vocabulary_file: ""
+    settings_file: ""
+
+    # RealSense 默认命名空间为 /camera/camera。
+    rgb_topic: /camera/camera/color/image_raw
+    depth_topic: /camera/camera/aligned_depth_to_color/image_raw
+
+    # D435i color/image_raw 通常是 rgb8；若实际是 bgr8，需要同步修改 ORB 配置中的 Camera.RGB。
+    rgb_encoding: rgb8
+
+    map_frame_id: map
+    camera_frame_id: camera_color_optical_frame
+    publish_tf: true
+    use_viewer: false
+
+    # RGB 和对齐深度图的时间戳差超过该值时不同步，单位秒。
+    sync_queue_size: 10
+    max_time_diff_sec: 0.03
+
+    trajectory_file: ""
+    save_trajectory_on_shutdown: true
