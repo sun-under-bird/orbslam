@@ -146,6 +146,34 @@ chmod +x build.sh
 ./build.sh
 ```
 
+### colcon 提示包目录没有 CMakeLists.txt
+
+如果看到类似错误：
+
+```text
+The source directory ".../src/d435i_orbslam3" does not appear to contain CMakeLists.txt
+```
+
+说明 ROS2 包没有完整拷贝到虚拟机。正确目录结构应当是：
+
+```text
+~/orbslam/src/d435i_orbslam3/
+├── CMakeLists.txt
+├── package.xml
+├── config/
+├── include/
+├── launch/
+└── src/
+```
+
+修复后清理掉上一次失败生成的 CMake 缓存再重新编译：
+
+```bash
+cd ~/orbslam
+rm -rf build/d435i_orbslam3 install/d435i_orbslam3 log
+colcon build --packages-select d435i_orbslam3
+```
+
 ### 轨迹抖动或很快丢失
 
 优先检查这些点：
